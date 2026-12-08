@@ -1,0 +1,64 @@
+EVENT REGISTRATION AND ATTENDANCE SYSTEM - VERSION 2.0
+====================================================
+
+FILES
+-----
+Main(2).py          Kivy application
+supabase_schema.sql Cloud database tables and Row Level Security
+
+IMPORTANT STATUS
+----------------
+The app code includes:
+- Pixel-style square buttons with press/hold visual feedback.
+- Email/password sign-up and sign-in through Supabase Auth.
+- OAuth launch flows for Google, Facebook, X (provider name: twitter),
+  and GitHub using PKCE.
+- A callback-URL paste step for social sign-in. A native Android deep link
+  is NOT configured in this starter build.
+- Local SQLite records, per-account ownership, and a manual/automatic
+  Supabase REST synchronization routine.
+
+The cloud features will NOT work until your own Supabase project and provider
+credentials are configured. Do not share your service_role key. Mobile apps
+must use only the publishable/anon key; Row Level Security protects user rows.
+
+SETUP
+-----
+1. Create a Supabase project.
+2. Open SQL Editor and run all of supabase_schema.sql.
+3. Open Project Settings / API and copy:
+   - Project URL
+   - Publishable key (or legacy anon key)
+4. In Main(2).py, fill:
+   SUPABASE_URL = "https://YOUR_PROJECT.supabase.co"
+   SUPABASE_ANON_KEY = "YOUR_PUBLISHABLE_OR_ANON_KEY"
+   OAUTH_REDIRECT_URL = "https://YOUR_PROJECT.supabase.co"  (or another redirect URL you add to Supabase allowed URLs)
+
+5. In Supabase Authentication:
+   - Enable Email.
+   - Enable Google, Facebook, GitHub, and X/Twitter.
+   - Add each provider's client ID and client secret from its developer portal.
+   - Set the provider callback URL to the callback URL shown in the Supabase dashboard (usually https://YOUR_PROJECT.supabase.co/auth/v1/callback).
+   - Add OAUTH_REDIRECT_URL (the app redirect destination) to Supabase Auth > URL Configuration > Redirect URLs. These are two different URLs.
+   - For production Android builds, configure a verified app deep link and
+     replace the manual paste callback flow with native intent handling.
+
+6. Run Main(2).py in Pydroid 3 with Kivy installed.
+   For social login, browser sign-in returns to the configured redirect URL.
+   Copy the final URL and paste it into the callback screen.
+
+SECURITY / LIMITATIONS
+----------------------
+- Never put a Supabase service_role/secret key in Main(2).py.
+- Use Supabase RLS policies in the SQL file.
+- This starter stores the active session in memory; after restarting the app,
+  the user signs in again.
+- The first successful login claims existing unassigned local rows for that
+  account. If multiple people shared the same old local database, make a
+  backup before first login and do not use a shared device account casually.
+- The sync starter supports inserts/upserts and downloading cloud records.
+  It does not yet implement full deletion propagation, refresh-token renewal,
+  automatic background retry queues, or robust simultaneous-edit conflict
+  resolution. Review/test before using it for official attendance records.
+- OAuth provider setup and Android deep-link handling require real credentials
+  and dashboard configuration; buttons alone do not activate providers.
